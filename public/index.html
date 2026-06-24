@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IBKR P&L Calendar</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">IBKR P&L Calendar</p>
+          <h1>Daily performance</h1>
+        </div>
+        <div class="connection">
+          <span id="statusDot" class="status-dot idle" aria-hidden="true"></span>
+          <span id="statusText">Client Portal not connected</span>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Account and calendar controls">
+        <div class="field">
+          <label for="accountSelect">Account</label>
+          <select id="accountSelect">
+            <option value="">Connect Client Portal first</option>
+          </select>
+        </div>
+        <button id="gatewayLoginButton" type="button">Gateway login</button>
+        <button id="connectButton" class="primary" type="button">Connect Client Portal</button>
+        <button id="demoButton" type="button">Demo data</button>
+        <button id="refreshButton" type="button">Refresh</button>
+      </section>
+
+      <section class="monthbar" aria-label="Month navigation">
+        <button id="prevMonth" class="icon-button" type="button" aria-label="Previous month">&lt;</button>
+        <h2 id="monthLabel">Month</h2>
+        <button id="nextMonth" class="icon-button" type="button" aria-label="Next month">&gt;</button>
+      </section>
+
+      <section class="dashboard">
+        <div class="calendar-wrap">
+          <div class="weekday-row" aria-hidden="true">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+          <div id="calendar" class="calendar" aria-live="polite"></div>
+        </div>
+
+        <aside class="summary" aria-label="Monthly summary">
+          <div>
+            <p class="label">Month P&L</p>
+            <strong id="monthPnl">$0</strong>
+          </div>
+          <div>
+            <p class="label">Winning days</p>
+            <strong id="winRate">0%</strong>
+          </div>
+          <div>
+            <p class="label">Best day</p>
+            <strong id="bestDay">-</strong>
+          </div>
+          <div>
+            <p class="label">Worst day</p>
+            <strong id="worstDay">-</strong>
+          </div>
+          <div>
+            <p class="label">Source</p>
+            <strong id="sourceLabel">None</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="details" aria-label="Selected day details">
+        <p class="label">Selected day</p>
+        <div id="selectedDay" class="selected-day">Choose a calendar day with performance data.</div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
